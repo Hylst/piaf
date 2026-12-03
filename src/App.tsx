@@ -231,8 +231,15 @@ export default function App() {
   const [isMuted, setIsMuted] = useState(false);
   const [showInfo, setShowInfo] = useState(false);
   const [unlockedThemes, setUnlockedThemes] = useState(() => {
-    const s = localStorage.getItem("piaf-themes");
-    return s ? JSON.parse(s) : [0, 1];
+    try {
+      const s = localStorage.getItem("piaf-themes");
+      const parsed: unknown = s ? JSON.parse(s) : [0, 1];
+      return Array.isArray(parsed)
+        ? parsed.filter((value): value is number => typeof value === "number")
+        : [0, 1];
+    } catch {
+      return [0, 1];
+    }
   });
 
   // Refs
