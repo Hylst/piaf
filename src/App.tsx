@@ -1284,6 +1284,8 @@ function MiniStat({ label, value, color }: { label: string; value: number; color
 function IconBtn({ icon, onClick, title }: { icon: string; onClick: (e: React.PointerEvent) => void; title: string }) {
   return (
     <button
+      type="button"
+      aria-label={title}
       onPointerDown={(e) => { e.stopPropagation(); e.preventDefault(); onClick(e); }}
       className="bg-black/40 hover:bg-black/60 backdrop-blur text-white rounded-xl w-10 h-10 flex items-center justify-center text-lg transition-colors border border-white/20"
       title={title}
