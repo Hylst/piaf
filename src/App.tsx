@@ -1062,7 +1062,7 @@ export default function App() {
             🐦 Piaf
           </h1>
           <p className="text-emerald-300/80 text-sm font-medium tracking-wide mb-1">
-            Créé par Hylst - Geoffroy avec l'aide d'une IA
+            Créé par Hylst - Geoffroy avec l'aide d'une IA · Graphismes générés par IA
           </p>
           <button
             onClick={() => setShowInfo(true)}
